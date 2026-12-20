@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f2ed">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="MY FAVORITE LIBRARY">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<title>MY FAVORITE LIBRARY</title>
+<style>
+:root{--bg:#f6f2ed;--paper:#fffdfa;--ink:#373431;--muted:#918981;--line:#e8e0d8;--pink:#ead8d7;--sage:#dce4dc;--shadow:0 8px 26px rgba(65,51,42,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.app{max-width:760px;margin:auto;min-height:100vh;padding:env(safe-area-inset-top) 17px calc(86px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;padding:20px 2px 16px}
+.brand{font-family:Georgia,serif;font-size:18px;letter-spacing:1.7px;line-height:1.25}.subbrand{font-size:9px;letter-spacing:2.4px;color:var(--muted);margin-top:4px}
+.iconbtn{border:1px solid var(--line);background:var(--paper);border-radius:50%;width:42px;height:42px;color:var(--ink);font-size:21px}
+h1{font-family:Georgia,serif;font-weight:400;font-size:29px;margin:12px 0 4px} .lead{font-size:12px;color:var(--muted);margin:0 0 20px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:2px 0 14px}.tab{white-space:nowrap;border:1px solid var(--line);background:transparent;border-radius:30px;padding:8px 14px;color:var(--muted);font-size:12px}.tab.active{background:var(--ink);color:white;border-color:var(--ink)}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:12px 0}.sectionhead h2{font-family:Georgia,serif;font-size:19px;font-weight:400;margin:0}.small{font-size:11px;color:var(--muted)}
+.primary{background:var(--ink);color:white;border:0;border-radius:28px;padding:12px 17px;font-size:12px}.secondary{background:var(--paper);border:1px solid var(--line);color:var(--ink);border-radius:24px;padding:10px 14px;font-size:12px}
+.books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.book{background:var(--paper);border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:var(--shadow);text-align:left;padding:0;color:var(--ink)}
+.cover{height:168px;position:relative;background:#e9e2da;display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:5px;overflow:hidden}
+.cover img{width:100%;height:100%;object-fit:cover;border-radius:3px}.cover.single{display:block;padding:0}.cover.single img{border-radius:0}
+.cover .emptycover{grid-column:1/-1;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:48px;color:#8b8177}
+.bookinfo{padding:11px 12px 13px}.booktitle{font-family:Georgia,serif;font-size:16px;margin-bottom:5px}.bookmeta{font-size:10px;color:var(--muted)}
+.empty{padding:35px 20px;text-align:center;border:1px dashed #d9cec4;border-radius:16px;color:var(--muted);font-size:12px;line-height:1.8}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:rgba(246,242,237,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:10px 22px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;z-index:4}
+.nav{border:0;background:none;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px}.nav b{font-size:20px;font-weight:400}.nav.active{color:var(--ink)}
+.view{display:none}.view.active{display:block}
+.back{border:0;background:none;color:var(--muted);padding:8px 0;font-size:12px}
+.detailhead{display:flex;justify-content:space-between;align-items:center}
+.masonry{columns:2;column-gap:11px}.tile{break-inside:avoid;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 11px;box-shadow:var(--shadow);width:100%;text-align:left;padding:0;color:var(--ink)}
+.tile img{width:100%;display:block;max-height:300px;object-fit:cover}.tiletext{padding:9px}.tiletext strong{font-family:Georgia,serif;font-weight:400;font-size:14px}.tiletext small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.modal{position:fixed;inset:0;background:rgba(42,36,32,.38);display:none;align-items:flex-end;justify-content:center;z-index:10;padding:12px}.modal.open{display:flex}.sheet{background:var(--bg);width:min(100%,600px);max-height:92vh;overflow:auto;border-radius:22px 22px 12px 12px;padding:20px 17px calc(20px + env(safe-area-inset-bottom))}
+.sheet h2{font-family:Georgia,serif;font-weight:400;margin:0 0 15px;font-size:23px}.field{margin:12px 0}.field label{display:block;font-size:11px;color:var(--muted);margin:0 0 6px}.field input,.field textarea,.field select{width:100%;background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--ink);outline:none}.field textarea{min-height:78px;resize:vertical}.row{display:flex;gap:9px}.row>*{flex:1}.preview{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.preview img{width:68px;height:68px;object-fit:cover;border-radius:8px}
+.pagehero{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:15px;margin:12px 0}.pagehero img{width:100%;max-height:310px;object-fit:cover;border-radius:9px}.pagehero h2{font-family:Georgia,serif;font-weight:400;margin:12px 0 3px}.note{background:#f0e9e3;border-radius:12px;padding:12px;font-size:12px;line-height:1.7;margin-top:12px}
+.scrap{background:#fffdfa;border:1px solid var(--line);border-radius:15px;padding:14px;min-height:260px;position:relative;overflow:hidden}.scrap img{max-width:70%;max-height:210px;object-fit:cover;border:7px solid white;box-shadow:0 3px 12px #0001;transform:rotate(-2deg)}.scrap .caption{font-family:Georgia,serif;font-size:19px;margin:10px 0}.scrap .deco{position:absolute;right:15px;top:15px;font-size:25px}
+.toast{position:fixed;bottom:82px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:10px 16px;border-radius:30px;font-size:11px;display:none;z-index:20}
+@media(min-width:600px){.books{grid-template-columns:repeat(3,minmax(0,1fr))}.cover{height:190px}.masonry{columns:3}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">MY FAVORITE<br>LIBRARY</div><div class="subbrand">A LITTLE ARCHIVE OF THINGS I LOVE</div></div><button class="iconbtn" id="addTop" aria-label="追加">＋</button></header>
+<section id="homeView" class="view active">
+<h1>My bookshelf</h1><p class="lead">好きなものを、好きなだけ。私だけの小さな図書館。</p>
+<div class="tabs" id="filters"><button class="tab active" data-filter="すべて">すべて</button><button class="tab" data-filter="作品別">作品別</button><button class="tab" data-filter="年別">年別</button><button class="tab" data-filter="ジャンル別">ジャンル別</button><button class="tab" data-filter="自由">自由</button></div>
+<div class="sectionhead"><h2>My books</h2><button class="secondary" id="newBook">＋ 新しい本</button></div>
+<div class="books" id="books"></div>
+</section>
+<section id="bookView" class="view">
+<button class="back" id="backHome">← 本棚に戻る</button>
+<div class="detailhead"><div><h1 id="bookName">Book</h1><p class="lead" id="bookMeta"></p></div><button class="secondary" id="addToBook">＋ ページ</button></div>
+<div class="sectionhead"><h2>Pages</h2><span class="small" id="pageCount"></span></div>
+<div class="masonry" id="pageGrid"></div>
+</section>
+<section id="pageView" class="view">
+<button class="back" id="backBook">← 本に戻る</button>
+<div id="pageContent"></div>
+</section>
+<section id="allPagesView" class="view">
+<h1>My pages</h1><p class="lead">好きなものの共通ページ一覧</p>
+<div class="masonry" id="allPages"></div>
+</section>
+<section id="settingsView" class="view">
+<h1>Settings</h1><p class="lead">MY FAVORITE LIBRARY のデータ管理</p>
+<div class="pagehero"><strong>このアプリの保存について</strong><p class="small">本・ページ・写真は、このブラウザの端末内データベースに保存されます。Safariの履歴やWebサイトデータを消去すると、データが消える場合があります。</p><button class="secondary" id="exportData">データを書き出す</button> <button class="secondary" id="importBtn">読み込む</button><input type="file" id="importFile" accept="application/json" hidden></div>
+<div class="pagehero"><strong>About</strong><p class="small">Version 1.0 · Made for your favorites.</p></div>
+</section>
+</div>
+<nav class="bottom"><button class="nav active" data-view="homeView"><b>▤</b>本棚</button><button class="nav" data-view="allPagesView"><b>▧</b>ページ</button><button class="nav" data-view="settingsView"><b>⚙</b>設定</button></nav>
+<div class="modal" id="modal"><div class="sheet"><div style="display:flex;justify-content:space-between;align-items:center"><h2 id="modalTitle">新しい本</h2><button class="iconbtn" id="closeModal">×</button></div><div id="modalBody"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const DB='mfl-db', STORE='data';
+let db, state={books:[],pages:[],links:[]}, currentBook=null,currentPage=null,filter='すべて',pendingPhotos=[];
+const $=id=>document.getElementById(id);
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function toast(s){$('toast').textContent=s;$('toast').style.display='block';setTimeout(()=>$('toast').style.display='none',2200)}
+function openDB(){return new Promise((res,rej)=>{let r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function save(){return new Promise((res,rej)=>{let tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).put(state,'main');tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}
+async function load(){return new Promise((res,rej)=>{let r=db.transaction(STORE).objectStore(STORE).get('main');r.onsuccess=()=>res(r.result||{books:[],pages:[],links:[]});r.onerror=()=>rej(r.error)})}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.view===id));window.scrollTo(0,0)}
+function imgTag(src){return src?`<img src="${src}">`:''}
+function bookCover(b){let imgs=(b.coverPhotos||[]).slice(0,4);if(!imgs.length)return `<div class="cover"><div class="emptycover">✧</div></div>`;return `<div class="cover ${imgs.length===1?'single':''}">${imgs.map(imgTag).join('')}</div>`}
+function renderBooks(){let arr=state.books.filter(b=>filter==='すべて'||b.type===filter);$('books').innerHTML=arr.length?arr.map(b=>`<button class="book" data-book="${b.id}">${bookCover(b)}<div class="bookinfo"><div class="booktitle">${esc(b.name)}</div><div class="bookmeta">${esc(b.type)} · ${state.links.filter(l=>l.bookId===b.id).length} pages</div></div></button>`).join(''):`<div class="empty" style="grid-column:1/-1">まだ本がありません。<br>「＋ 新しい本」から、最初の一冊を作ってみよう。</div>`;document.querySelectorAll('[data-book]').forEach(x=>x.onclick=()=>openBook(x.dataset.book))}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openBook(id){currentBook=state.books.find(b=>b.id===id);if(!currentBook)return;$('bookName').textContent=currentBook.name;$('bookMeta').textContent=currentBook.type+' · '+(currentBook.year||'');let links=state.links.filter(l=>l.bookId===id);$('pageCount').textContent=links.length+' pages';$('pageGrid').innerHTML=links.length?links.map(l=>{let p=state.pages.find(p=>p.id===l.pageId);if(!p)return'';return `<button class="tile" data-page="${p.id}">${p.photos?.[0]?imgTag(p.photos[0]):''}<div class="tiletext"><strong>${esc(p.name)}</strong><small>${esc(p.work||p.category||'')}</small></div></button>`}).join(''):`<div class="empty" style="column-span:all">この本にはまだページがありません。<br>好きなものを追加してみよう。</div>`;document.querySelectorAll('[data-page]').forEach(x=>x.onclick=()=>openPage(x.dataset.page,id));showView('bookView')}
+function openPage(id,bookId){currentPage=state.pages.find(p=>p.id===id);currentBook=state.books.find(b=>b.id===bookId)||null;if(!currentPage)return;let link=state.links.find(l=>l.pageId===id&&l.bookId===bookId);$('pageContent').innerHTML=`<div class="pagehero">${currentPage.photos?.[0]?imgTag(currentPage.photos[0]):''}<h2>${esc(currentPage.name)}</h2><div class="small">${esc(currentPage.work||currentPage.category||'')}</div><p>${currentPage.likedAt?'好きになった日：'+esc(currentPage.likedAt):''}</p><p>${esc(currentPage.commonNote||'')}</p><button class="secondary" id="editPage">共通情報を編集</button></div>${currentBook?`<div class="note"><strong>${esc(currentBook.name)}だけのメモ</strong><p>${esc(link?.note||'まだメモはありません。')}</p><button class="secondary" id="editNote">この本のメモを編集</button></div>`:''}<div class="sectionhead"><h2>Scrapbook</h2><span class="small">テンプレート風プレビュー</span></div><div class="scrap"><span class="deco">✧</span>${currentPage.photos?.[0]?imgTag(currentPage.photos[0]):''}<div class="caption">${esc(currentPage.name)}</div><div class="small">${esc(currentPage.scrapNote||'A little thing I love.')}</div></div>`;$('editPage').onclick=()=>pageForm(currentPage);if($('editNote'))$('editNote').onclick=()=>noteForm(bookId,id);showView('pageView')}
+function showModal(title,html){$('modalTitle').textContent=title;$('modalBody').innerHTML=html;$('modal').classList.add('open')}
+function closeModal(){$('modal').classList.remove('open');pendingPhotos=[]}
+function bookForm(){showModal('新しい本',`<div class="field"><label>本のタイトル</label><input id="bName" placeholder="例：HUNTER×HUNTER図鑑"></div><div class="field"><label>本の種類</label><select id="bType"><option>作品別</option><option>年別</option><option>ジャンル別</option><option>自由</option></select></div><div class="field"><label>年（任意）</label><input id="bYear" placeholder="2026"></div><div class="field"><label>表紙の写真（最大4枚）</label><input id="bPhotos" type="file" accept="image/*" multiple><div class="preview" id="bPreview"></div></div><button class="primary" id="saveBook">本を作る</button>`);$('bPhotos').onchange=e=>readFiles(e.target.files,4,photos=>{pendingPhotos=photos;$('bPreview').innerHTML=photos.map(imgTag).join('')});$('saveBook').onclick=async()=>{let name=$('bName').value.trim();if(!name){toast('本のタイトルを入力してね');return}state.books.unshift({id:uid(),name,type:$('bType').value,year:$('bYear').value.trim(),coverPhotos:pendingPhotos});await save();closeModal();renderBooks();toast('新しい本を作成しました')}}
+function readFiles(files,max,cb){let list=Array.from(files).slice(0,max),out=[];if(!list.length){cb([]);return}let done=0;list.forEach(f=>{let r=new FileReader();r.onload=()=>{out.push(r.result);if(++done===list.length)cb(out)};r.readAsDataURL(f)})}
+function pageForm(existing=null){pendingPhotos=existing?.photos||[];showModal(existing?'ページを編集':'新しいページ',`<div class="field"><label>名前 *</label><input id="pName" value="${esc(existing?.name||'')}" placeholder="例：キルア"></div><div class="row"><div class="field"><label>作品・アーティスト</label><input id="pWork" value="${esc(existing?.work||'')}" placeholder="作品名など"></div><div class="field"><label>ジャンル</label><input id="pCategory" value="${esc(existing?.category||'')}" placeholder="アニメ・音楽など"></div></div><div class="field"><label>好きになった日</label><input id="pDate" type="date" value="${esc(existing?.likedAt||'')}"></div><div class="field"><label>写真（複数追加可）</label><input id="pPhotos" type="file" accept="image/*" multiple><div class="preview" id="pPreview">${pendingPhotos.map(imgTag).join('')}</div></div><div class="field"><label>共通メモ</label><textarea id="pNote" placeholder="好きなところ、基本情報など">${esc(existing?.commonNote||'')}</textarea></div><div class="field"><label>スクラップブックのひとこと</label><input id="pScrap" value="${esc(existing?.scrapNote||'')}" placeholder="A little thing I love."></div><button class="primary" id="savePage">${existing?'変更を保存':'ページを作成'}</button>`);$('pPhotos').onchange=e=>readFiles(e.target.files,12,photos=>{pendingPhotos=[...pendingPhotos,...photos];$('pPreview').innerHTML=pendingPhotos.map(imgTag).join('')});$('savePage').onclick=async()=>{let name=$('pName').value.trim();if(!name){toast('名前を入力してね');return}let data={id:existing?.id||uid(),name,work:$('pWork').value.trim(),category:$('pCategory').value.trim(),likedAt:$('pDate').value,photos:pendingPhotos,commonNote:$('pNote').value.trim(),scrapNote:$('pScrap').value.trim()};if(existing)state.pages=state.pages.map(p=>p.id===existing.id?data:p);else state.pages.unshift(data);await save();closeModal();if(currentBook){let linked=state.links.some(l=>l.pageId===data.id&&l.bookId===currentBook.id);if(!linked)state.links.push({id:uid(),pageId:data.id,bookId:currentBook.id,note:''});await save();openBook(currentBook.id)}else renderAllPages();toast('ページを保存しました')}}
+function noteForm(bookId,pageId){let l=state.links.find(x=>x.bookId===bookId&&x.pageId===pageId);showModal('この本だけのメモ',`<div class="field"><label>この本に入れた理由・思い出など</label><textarea id="bookNote" placeholder="この本だけのメモを書こう">${esc(l?.note||'')}</textarea></div><button class="primary" id="saveNote">メモを保存</button>`);$('saveNote').onclick=async()=>{if(l)l.note=$('bookNote').value;else state.links.push({id:uid(),bookId,pageId,note:$('bookNote').value});await save();closeModal();openPage(pageId,bookId);toast('本ごとのメモを保存しました')}}
+function addExistingPage(){let choices=state.pages.map(p=>`<label style="display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)"><input type="checkbox" value="${p.id}"><span>${esc(p.name)} <small style="color:var(--muted)">${esc(p.work||'')}</small></span></label>`).join('');showModal('ページを本に追加',`${choices||'<p class="small">まだページがありません。</p>'}<div style="margin-top:16px"><button class="primary" id="attachPages">選択したページを追加</button> <button class="secondary" id="makePage">新しいページを作る</button></div>`);$('attachPages').onclick=async()=>{document.querySelectorAll('#modalBody input:checked').forEach(c=>{if(!state.links.some(l=>l.bookId===currentBook.id&&l.pageId===c.value))state.links.push({id:uid(),bookId:currentBook.id,pageId:c.value,note:''})});await save();closeModal();openBook(currentBook.id)};$('makePage').onclick=()=>pageForm()}
+function renderAllPages(){$('allPages').innerHTML=state.pages.length?state.pages.map(p=>`<button class="tile" data-allpage="${p.id}">${p.photos?.[0]?imgTag(p.photos[0]):''}<div class="tiletext"><strong>${esc(p.name)}</strong><small>${esc(p.work||p.category||'')}</small></div></button>`).join(''):`<div class="empty" style="column-span:all">まだページがありません。<br>本の中から好きなものを登録してね。</div>`;document.querySelectorAll('[data-allpage]').forEach(x=>x.onclick=()=>{let l=state.links.find(l=>l.pageId===x.dataset.allpage);openPage(x.dataset.allpage,l?.bookId)})}
+$('newBook').onclick=bookForm;$('addTop').onclick=()=>{if($('homeView').classList.contains('active'))bookForm();else if($('bookView').classList.contains('active'))addExistingPage();else bookForm()};$('addToBook').onclick=addExistingPage;$('backHome').onclick=()=>showView('homeView');$('backBook').onclick=()=>currentBook?openBook(currentBook.id):showView('allPagesView');$('closeModal').onclick=closeModal;$('modal').onclick=e=>{if(e.target===$('modal'))closeModal()};
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{filter=t.dataset.filter;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===t));renderBooks()});
+document.querySelectorAll('.nav').forEach(n=>n.onclick=()=>{showView(n.dataset.view);if(n.dataset.view==='allPagesView')renderAllPages()});
+$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(state)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-favorite-library-backup.json';a.click();URL.revokeObjectURL(a.href);toast('バックアップを書き出しました')};
+$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=async()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.books)||!Array.isArray(d.pages)||!Array.isArray(d.links))throw 0;state=d;await save();renderBooks();renderAllPages();toast('データを読み込みました')}catch{toast('読み込めないファイルです')}};r.readAsText(f)};
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+(async()=>{try{db=await openDB();state=await load();renderBooks();}catch(e){toast('保存機能を開始できませんでした')}})();
+</script>
+</body></html>
